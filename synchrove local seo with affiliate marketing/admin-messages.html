@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Messages & SMS Leads Inbox | Synchrove Admin</title>
+  <meta name="description" content="Admin Messages Dashboard to inspect incoming user inquiries, phone numbers, and SMS text messages sent via Synchrove website forms.">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .inbox-section {
+      padding: var(--spacing-xl) 0 var(--spacing-2xl) 0;
+    }
+    
+    .inbox-header {
+      margin-bottom: var(--spacing-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+    
+    .inbox-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+    
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+    
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: rgba(29, 99, 237, 0.15);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    
+    .stat-lbl {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .inbox-controls {
+      display: flex;
+      gap: var(--spacing-md);
+      flex-wrap: wrap;
+      margin-bottom: var(--spacing-lg);
+      background: var(--bg-card);
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .inbox-search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .inbox-search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.4rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .inbox-search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .inbox-filters {
+      display: flex;
+      gap: var(--spacing-sm);
+      align-items: center;
+    }
+
+    .inbox-filters select {
+      padding: 0.65rem 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .inbox-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: var(--spacing-lg);
+      min-height: 580px;
+    }
+
+    @media (max-width: 992px) {
+      .inbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .message-list-pane {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 640px;
+    }
+
+    .pane-header {
+      padding: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .message-items-scroll {
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .msg-card-item {
+      padding: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+      position: relative;
+    }
+
+    .msg-card-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .msg-card-item.active {
+      background: rgba(29, 99, 237, 0.15);
+      border-left: 4px solid var(--primary);
+    }
+
+    .msg-card-item.unread::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      right: 14px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .msg-sender {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .msg-time {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .msg-phone-line {
+      font-size: 0.825rem;
+      color: var(--accent);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .msg-snippet {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .msg-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .message-detail-pane {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    .detail-sender-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .detail-sender-company {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .action-btn-group {
+      display: flex;
+      gap: var(--spacing-xs);
+      flex-wrap: wrap;
+    }
+
+    .btn-sms-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-sms-call {
+      background: #10B981;
+      color: #fff;
+    }
+    .btn-sms-call:hover {
+      background: #059669;
+    }
+
+    .btn-sms-text {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-sms-text:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-sms-email {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+    .btn-sms-email:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+      background: rgba(0, 0, 0, 0.2);
+      padding: var(--spacing-md);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .meta-item-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .meta-item-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .detail-message-body {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: var(--spacing-lg);
+      flex: 1;
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .empty-state {
+      padding: var(--spacing-2xl);
+      text-align: center;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">S</div>
+        <div>Synchrove<span>.</span></div>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item">
+          <a href="services.html" class="nav-link">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="dropdown-menu">
+            <a href="local-seo.html" class="dropdown-link">Local SEO Strategy</a>
+            <a href="google-business-profile.html" class="dropdown-link">Google Business Profile</a>
+            <a href="local-citation-building.html" class="dropdown-link">Local Citations & NAP</a>
+            <a href="local-keyword-research.html" class="dropdown-link">Local Keyword Research</a>
+            <a href="on-page-seo.html" class="dropdown-link">On-Page & Entity SEO</a>
+            <a href="technical-seo.html" class="dropdown-link">Technical SEO</a>
+            <a href="seo-audit.html" class="dropdown-link">SEO Audit & Analysis</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="industries/index.html" class="nav-link">Industries <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="dropdown-menu">
+            <a href="industries/dentists.html" class="dropdown-link">Dentists & Dental Practices</a>
+            <a href="industries/restaurants.html" class="dropdown-link">Restaurants & Hospitality</a>
+            <a href="industries/lawyers.html" class="dropdown-link">Lawyers & Legal Services</a>
+            <a href="industries/plumbers.html" class="dropdown-link">Plumbers & Trades</a>
+            <a href="industries/electricians.html" class="dropdown-link">Electricians</a>
+            <a href="industries/hvac.html" class="dropdown-link">HVAC Contractors</a>
+            <a href="industries/roofers.html" class="dropdown-link">Roofing Companies</a>
+            <a href="industries/real-estate.html" class="dropdown-link">Real Estate Agencies</a>
+            <a href="industries/medical-clinics.html" class="dropdown-link">Medical Clinics</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="locations/index.html" class="nav-link">Locations <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="dropdown-menu">
+            <a href="locations/united-kingdom.html" class="dropdown-link">United Kingdom</a>
+            <a href="locations/germany.html" class="dropdown-link">Germany</a>
+            <a href="locations/france.html" class="dropdown-link">France</a>
+            <a href="locations/netherlands.html" class="dropdown-link">Netherlands</a>
+            <a href="locations/spain.html" class="dropdown-link">Spain</a>
+            <a href="locations/italy.html" class="dropdown-link">Italy</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="resources/index.html" class="nav-link">Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="dropdown-menu">
+            <a href="resources/local-seo-checklist.html" class="dropdown-link">Local SEO Master Checklist</a>
+            <a href="resources/google-business-profile-checklist.html" class="dropdown-link">Google Business Profile Guide</a>
+            <a href="resources/seo-tools.html" class="dropdown-link">Recommended Tools Hub</a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="blog/index.html" class="nav-link">Blog</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Inbox Main Section -->
+  <section class="inbox-section">
+    <div class="container">
+      
+      <!-- Top Title Bar -->
+      <div class="inbox-header">
+        <div>
+          <span class="badge badge-educational" style="margin-bottom: 8px;">Client Lead Inbox</span>
+          <h1>User Messages & SMS Leads</h1>
+          <p style="color: var(--text-secondary); max-width: 680px; margin-top: 4px;">
+            Inspect all incoming messages, phone inquiry numbers, and text messages submitted through Synchrove website forms.
+          </p>
+        </div>
+        <div style="display: flex; gap: var(--spacing-sm);">
+          <button id="btn-export-csv" class="btn btn-secondary btn-sm">📥 Export Leads (CSV)</button>
+          <button id="btn-add-sample" class="btn btn-ghost btn-sm">+ Add Test Lead</button>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="inbox-stats">
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div>
+            <div class="stat-val" id="stat-total">0</div>
+            <div class="stat-lbl">Total Messages</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #10B981; background: rgba(16, 185, 129, 0.15);">📱</div>
+          <div>
+            <div class="stat-val" id="stat-sms">0</div>
+            <div class="stat-lbl">SMS / Phone Leads</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #F59E0B; background: rgba(245, 158, 11, 0.15);">🔍</div>
+          <div>
+            <div class="stat-val" id="stat-audit">0</div>
+            <div class="stat-lbl">Audit Requests</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="color: #EC4899; background: rgba(236, 72, 153, 0.15);">⚡</div>
+          <div>
+            <div class="stat-val" id="stat-unread">0</div>
+            <div class="stat-lbl">Unread Leads</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="inbox-controls">
+        <div class="inbox-search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="search-input" placeholder="Search by name, phone number, email, or message text...">
+        </div>
+        <div class="inbox-filters">
+          <select id="filter-source">
+            <option value="all">All Sources</option>
+            <option value="Contact Form Inquiry">Contact Form</option>
+            <option value="Free Audit Request Modal">Audit Request Modal</option>
+          </select>
+          <button id="btn-clear-all" class="btn btn-ghost btn-sm" style="color: var(--danger);">Clear Inbox</button>
+        </div>
+      </div>
+
+      <!-- Split View Grid -->
+      <div class="inbox-grid">
+        
+        <!-- Left: Messages List -->
+        <div class="message-list-pane">
+          <div class="pane-header">
+            <span>Incoming Messages</span>
+            <span id="list-count-badge" class="badge" style="background: rgba(255,255,255,0.1);">0</span>
+          </div>
+          <div class="message-items-scroll" id="message-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Right: Message Detail Viewer -->
+        <div class="message-detail-pane" id="message-detail-container">
+          <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 12px; color: var(--text-muted);"><path d="M21.5 12H16c-.7 0-1.2.6-1.2 1.2v1.6c0 .7-.5 1.2-1.2 1.2h-3.2c-.7 0-1.2-.5-1.2-1.2v-1.6c0-.7-.5-1.2-1.2-1.2H2.5"/><path d="M5.5 5.1L2.5 12v7c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2v-7l-3-6.9c-.3-.7-1-1.1-1.8-1.1H7.3c-.8 0-1.5.4-1.8 1.1z"/></svg>
+            <h3>Select a message from the list</h3>
+            <p>Click on any incoming message lead on the left to read full SMS text, contact info, and response options.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom" style="margin-top: 0; border-top: 1px solid var(--border-color);">
+      <div>&copy; 2026 Synchrove Admin Dashboard. All client inquiries saved locally.</div>
+      <div class="footer-links">
+        <a href="index.html">Main Website</a>
+        <a href="contact.html">Contact Form</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentMessages = [];
+      let activeMessageId = null;
+
+      const messageListContainer = document.getElementById('message-list-container');
+      const messageDetailContainer = document.getElementById('message-detail-container');
+      const searchInput = document.getElementById('search-input');
+      const filterSource = document.getElementById('filter-source');
+
+      const statTotal = document.getElementById('stat-total');
+      const statSms = document.getElementById('stat-sms');
+      const statAudit = document.getElementById('stat-audit');
+      const statUnread = document.getElementById('stat-unread');
+      const listCountBadge = document.getElementById('list-count-badge');
+
+      function loadAndRender() {
+        currentMessages = window.getSynchroveMessages() || [];
+        
+        // Calculate Stats
+        statTotal.textContent = currentMessages.length;
+        statSms.textContent = currentMessages.filter(m => m.phone && m.phone !== 'Not provided').length;
+        statAudit.textContent = currentMessages.filter(m => m.source && m.source.includes('Audit')).length;
+        statUnread.textContent = currentMessages.filter(m => !m.read).length;
+
+        // Apply Search & Filter
+        const query = searchInput.value.toLowerCase().trim();
+        const sourceVal = filterSource.value;
+
+        const filtered = currentMessages.filter(msg => {
+          const matchesSource = (sourceVal === 'all') || (msg.source === sourceVal);
+          const matchesQuery = !query || 
+            msg.name.toLowerCase().includes(query) ||
+            msg.phone.toLowerCase().includes(query) ||
+            msg.email.toLowerCase().includes(query) ||
+            msg.message.toLowerCase().includes(query) ||
+            (msg.company && msg.company.toLowerCase().includes(query));
+          return matchesSource && matchesQuery;
+        });
+
+        listCountBadge.textContent = filtered.length;
+
+        // Render Left List
+        if (filtered.length === 0) {
+          messageListContainer.innerHTML = `
+            <div style="padding: var(--spacing-xl); text-align: center; color: var(--text-muted);">
+              No messages found matching search/filter criteria.
+            </div>
+          `;
+        } else {
+          messageListContainer.innerHTML = filtered.map(msg => {
+            const isActive = msg.id === activeMessageId ? 'active' : '';
+            const isUnread = !msg.read ? 'unread' : '';
+            return `
+              <div class="msg-card-item ${isActive} ${isUnread}" data-id="${msg.id}">
+                <div class="msg-sender">
+                  <span>${escapeHtml(msg.name)}</span>
+                  <span class="msg-time">${escapeHtml(msg.dateFormatted || 'Recently')}</span>
+                </div>
+                ${msg.phone && msg.phone !== 'Not provided' ? `<div class="msg-phone-line">📱 ${escapeHtml(msg.phone)}</div>` : ''}
+                <div class="msg-snippet">${escapeHtml(msg.message)}</div>
+                <div class="msg-badge">${escapeHtml(msg.source || 'Contact Form')}</div>
+              </div>
+            `;
+          }).join('');
+
+          // Auto select first message if none selected
+          if (!activeMessageId && filtered.length > 0) {
+            activeMessageId = filtered[0].id;
+          }
+        }
+
+        // Attach click handlers to list items
+        document.querySelectorAll('.msg-card-item').forEach(el => {
+          el.addEventListener('click', () => {
+            activeMessageId = el.dataset.id;
+            // Mark as read
+            const targetMsg = currentMessages.find(m => m.id === activeMessageId);
+            if (targetMsg && !targetMsg.read) {
+              targetMsg.read = true;
+              localStorage.setItem('synchrove_messages', JSON.stringify(currentMessages));
+            }
+            loadAndRender();
+          });
+        });
+
+        // Render Right Detail Pane
+        renderDetail();
+      }
+
+      function renderDetail() {
+        const msg = currentMessages.find(m => m.id === activeMessageId);
+        if (!msg) {
+          messageDetailContainer.innerHTML = `
+            <div class="empty-state">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 12px; color: var(--text-muted);"><path d="M21.5 12H16c-.7 0-1.2.6-1.2 1.2v1.6c0 .7-.5 1.2-1.2 1.2h-3.2c-.7 0-1.2-.5-1.2-1.2v-1.6c0-.7-.5-1.2-1.2-1.2H2.5"/><path d="M5.5 5.1L2.5 12v7c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2v-7l-3-6.9c-.3-.7-1-1.1-1.8-1.1H7.3c-.8 0-1.5.4-1.8 1.1z"/></svg>
+              <h3>Select a message from the list</h3>
+              <p>Click on any incoming message lead on the left to read full SMS text, contact info, and response options.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const phoneClean = msg.phone ? msg.phone.replace(/[^0-9+]/g, '') : '';
+
+        messageDetailContainer.innerHTML = `
+          <div class="detail-top">
+            <div>
+              <div class="detail-sender-name">${escapeHtml(msg.name)}</div>
+              ${msg.company ? `<div class="detail-sender-company">🏢 ${escapeHtml(msg.company)}</div>` : ''}
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Received: ${escapeHtml(msg.dateFormatted || msg.timestamp)}</div>
+            </div>
+            
+            <div class="action-btn-group">
+              ${phoneClean ? `<a href="tel:${phoneClean}" class="btn-sms-action btn-sms-call">📞 Call (${escapeHtml(msg.phone)})</a>` : ''}
+              ${phoneClean ? `<a href="sms:${phoneClean}?body=Hi ${encodeURIComponent(msg.name)}, regarding your SEO inquiry on Synchrove:" class="btn-sms-action btn-sms-text">💬 Send SMS Text</a>` : ''}
+              ${msg.email && msg.email !== 'Not provided' ? `<a href="mailto:${msg.email}?subject=Synchrove Local SEO Consultation" class="btn-sms-action btn-sms-email">✉️ Send Email</a>` : ''}
+              <button id="btn-delete-msg" class="btn btn-ghost btn-sm" style="color: var(--danger);">🗑️ Delete</button>
+            </div>
+          </div>
+
+          <div class="detail-meta-grid">
+            <div>
+              <div class="meta-item-lbl">Phone / SMS Number</div>
+              <div class="meta-item-val" style="color: var(--accent);">${escapeHtml(msg.phone || 'Not provided')}</div>
+            </div>
+            <div>
+              <div class="meta-item-lbl">Email Address</div>
+              <div class="meta-item-val">${escapeHtml(msg.email || 'Not provided')}</div>
+            </div>
+            <div>
+              <div class="meta-item-lbl">Website / Business URL</div>
+              <div class="meta-item-val">${msg.website ? `<a href="${msg.website.startsWith('http') ? msg.website : 'https://' + msg.website}" target="_blank" style="color: var(--primary);">${escapeHtml(msg.website)}</a>` : 'Not provided'}</div>
+            </div>
+            <div>
+              <div class="meta-item-lbl">Service Requested</div>
+              <div class="meta-item-val">${escapeHtml(msg.service || 'General SEO')}</div>
+            </div>
+          </div>
+
+          <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 8px; font-size: 0.9rem;">Message / SMS Text Content:</div>
+          <div class="detail-message-body">${escapeHtml(msg.message)}</div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: var(--spacing-md);">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Source: ${escapeHtml(msg.source || 'Website Form')}</div>
+            <button id="btn-toggle-unread" class="btn btn-secondary btn-sm">${msg.read ? 'Mark as Unread' : 'Mark as Read'}</button>
+          </div>
+        `;
+
+        document.getElementById('btn-delete-msg')?.addEventListener('click', () => {
+          if (confirm('Are you sure you want to delete this message?')) {
+            currentMessages = currentMessages.filter(m => m.id !== activeMessageId);
+            localStorage.setItem('synchrove_messages', JSON.stringify(currentMessages));
+            activeMessageId = currentMessages.length > 0 ? currentMessages[0].id : null;
+            loadAndRender();
+          }
+        });
+
+        document.getElementById('btn-toggle-unread')?.addEventListener('click', () => {
+          msg.read = !msg.read;
+          localStorage.setItem('synchrove_messages', JSON.stringify(currentMessages));
+          loadAndRender();
+        });
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>"']/g, function(m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+        });
+      }
+
+      // Event listeners
+      searchInput.addEventListener('input', loadAndRender);
+      filterSource.addEventListener('change', loadAndRender);
+
+      window.addEventListener('synchrove_messages_updated', loadAndRender);
+
+      // Export CSV
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        if (currentMessages.length === 0) {
+          alert('No messages to export.');
+          return;
+        }
+        let csv = 'ID,Timestamp,Name,Company,Phone,Email,Website,Service,Source,Message\n';
+        currentMessages.forEach(m => {
+          const row = [
+            m.id,
+            `"${m.timestamp}"`,
+            `"${(m.name || '').replace(/"/g, '""')}"`,
+            `"${(m.company || '').replace(/"/g, '""')}"`,
+            `"${(m.phone || '').replace(/"/g, '""')}"`,
+            `"${(m.email || '').replace(/"/g, '""')}"`,
+            `"${(m.website || '').replace(/"/g, '""')}"`,
+            `"${(m.service || '').replace(/"/g, '""')}"`,
+            `"${(m.source || '').replace(/"/g, '""')}"`,
+            `"${(m.message || '').replace(/"/g, '""')}"`
+          ].join(',');
+          csv += row + '\n';
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `synchrove_leads_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Clear All
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        if (confirm('Are you sure you want to clear all messages from local storage?')) {
+          localStorage.removeItem('synchrove_messages');
+          activeMessageId = null;
+          loadAndRender();
+        }
+      });
+
+      // Add Test Lead
+      document.getElementById('btn-add-sample').addEventListener('click', () => {
+        const testMsg = {
+          id: 'msg-' + Date.now(),
+          timestamp: new Date().toISOString(),
+          dateFormatted: 'Just now',
+          name: 'Test Client ' + Math.floor(Math.random() * 100),
+          company: 'European Local Business',
+          phone: '+44 7911 ' + Math.floor(100000 + Math.random() * 900000),
+          email: 'client' + Math.floor(Math.random() * 100) + '@example.com',
+          website: 'example-local-seo.com',
+          service: 'Google Business Profile Optimization',
+          message: 'This is a live test submission to verify that form messages and SMS numbers appear immediately in the Synchrove Admin Inbox.',
+          source: 'Website Contact Form',
+          read: false
+        };
+        window.saveSynchroveMessage(testMsg);
+        activeMessageId = testMsg.id;
+        loadAndRender();
+      });
+
+      // Initial load
+      loadAndRender();
+    });
+  </script>
+</body>
+</html>
