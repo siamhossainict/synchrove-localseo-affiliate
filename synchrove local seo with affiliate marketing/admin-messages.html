@@ -1,22 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+
+<head><!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P0NTWFXT6T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-P0NTWFXT6T');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>User Messages & SMS Leads Inbox | Synchrove Admin</title>
-  <meta name="description" content="Admin Messages Dashboard to inspect incoming user inquiries, phone numbers, and SMS text messages sent via Synchrove website forms.">
+  <meta name="description"
+    content="Admin Messages Dashboard to inspect incoming user inquiries, phone numbers, and SMS text messages sent via Synchrove website forms.">
   <meta name="robots" content="noindex, nofollow">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  
+
   <style>
     .inbox-section {
       padding: var(--spacing-xl) 0 var(--spacing-2xl) 0;
     }
-    
+
     .inbox-header {
       margin-bottom: var(--spacing-lg);
       display: flex;
@@ -25,14 +35,14 @@
       flex-wrap: wrap;
       gap: var(--spacing-md);
     }
-    
+
     .inbox-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: var(--spacing-md);
       margin-bottom: var(--spacing-lg);
     }
-    
+
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -42,7 +52,7 @@
       align-items: center;
       gap: var(--spacing-md);
     }
-    
+
     .stat-icon {
       width: 44px;
       height: 44px;
@@ -54,14 +64,14 @@
       justify-content: center;
       font-weight: 700;
     }
-    
+
     .stat-val {
       font-size: 1.5rem;
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1;
     }
-    
+
     .stat-lbl {
       font-size: 0.825rem;
       color: var(--text-muted);
@@ -288,6 +298,7 @@
       background: #10B981;
       color: #fff;
     }
+
     .btn-sms-call:hover {
       background: #059669;
     }
@@ -296,6 +307,7 @@
       background: var(--primary);
       color: #fff;
     }
+
     .btn-sms-text:hover {
       background: var(--primary-hover);
     }
@@ -304,6 +316,7 @@
       background: rgba(255, 255, 255, 0.1);
       color: var(--text-primary);
     }
+
     .btn-sms-email:hover {
       background: rgba(255, 255, 255, 0.2);
     }
@@ -354,6 +367,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Header -->
@@ -367,7 +381,10 @@
       <nav class="nav-menu" aria-label="Main Navigation">
         <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
         <div class="nav-item">
-          <a href="services.html" class="nav-link">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <a href="services.html" class="nav-link">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
           <div class="dropdown-menu">
             <a href="local-seo.html" class="dropdown-link">Local SEO Strategy</a>
             <a href="google-business-profile.html" class="dropdown-link">Google Business Profile</a>
@@ -379,7 +396,10 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="industries/index.html" class="nav-link">Industries <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <a href="industries/index.html" class="nav-link">Industries <svg width="12" height="12" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
           <div class="dropdown-menu">
             <a href="industries/dentists.html" class="dropdown-link">Dentists & Dental Practices</a>
             <a href="industries/restaurants.html" class="dropdown-link">Restaurants & Hospitality</a>
@@ -393,7 +413,10 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="locations/index.html" class="nav-link">Locations <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <a href="locations/index.html" class="nav-link">Locations <svg width="12" height="12" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
           <div class="dropdown-menu">
             <a href="locations/united-kingdom.html" class="dropdown-link">United Kingdom</a>
             <a href="locations/germany.html" class="dropdown-link">Germany</a>
@@ -404,10 +427,14 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="resources/index.html" class="nav-link">Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></a>
+          <a href="resources/index.html" class="nav-link">Resources <svg width="12" height="12" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
           <div class="dropdown-menu">
             <a href="resources/local-seo-checklist.html" class="dropdown-link">Local SEO Master Checklist</a>
-            <a href="resources/google-business-profile-checklist.html" class="dropdown-link">Google Business Profile Guide</a>
+            <a href="resources/google-business-profile-checklist.html" class="dropdown-link">Google Business Profile
+              Guide</a>
             <a href="resources/seo-tools.html" class="dropdown-link">Recommended Tools Hub</a>
           </div>
         </div>
@@ -420,14 +447,15 @@
   <!-- Inbox Main Section -->
   <section class="inbox-section">
     <div class="container">
-      
+
       <!-- Top Title Bar -->
       <div class="inbox-header">
         <div>
           <span class="badge badge-educational" style="margin-bottom: 8px;">Client Lead Inbox</span>
           <h1>User Messages & SMS Leads</h1>
           <p style="color: var(--text-secondary); max-width: 680px; margin-top: 4px;">
-            Inspect all incoming messages, phone inquiry numbers, and text messages submitted through Synchrove website forms.
+            Inspect all incoming messages, phone inquiry numbers, and text messages submitted through Synchrove website
+            forms.
           </p>
         </div>
         <div style="display: flex; gap: var(--spacing-sm);">
@@ -471,7 +499,10 @@
       <!-- Search & Filters -->
       <div class="inbox-controls">
         <div class="inbox-search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
           <input type="text" id="search-input" placeholder="Search by name, phone number, email, or message text...">
         </div>
         <div class="inbox-filters">
@@ -486,7 +517,7 @@
 
       <!-- Split View Grid -->
       <div class="inbox-grid">
-        
+
         <!-- Left: Messages List -->
         <div class="message-list-pane">
           <div class="pane-header">
@@ -501,9 +532,16 @@
         <!-- Right: Message Detail Viewer -->
         <div class="message-detail-pane" id="message-detail-container">
           <div class="empty-state">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 12px; color: var(--text-muted);"><path d="M21.5 12H16c-.7 0-1.2.6-1.2 1.2v1.6c0 .7-.5 1.2-1.2 1.2h-3.2c-.7 0-1.2-.5-1.2-1.2v-1.6c0-.7-.5-1.2-1.2-1.2H2.5"/><path d="M5.5 5.1L2.5 12v7c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2v-7l-3-6.9c-.3-.7-1-1.1-1.8-1.1H7.3c-.8 0-1.5.4-1.8 1.1z"/></svg>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              style="margin-bottom: 12px; color: var(--text-muted);">
+              <path
+                d="M21.5 12H16c-.7 0-1.2.6-1.2 1.2v1.6c0 .7-.5 1.2-1.2 1.2h-3.2c-.7 0-1.2-.5-1.2-1.2v-1.6c0-.7-.5-1.2-1.2-1.2H2.5" />
+              <path
+                d="M5.5 5.1L2.5 12v7c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2v-7l-3-6.9c-.3-.7-1-1.1-1.8-1.1H7.3c-.8 0-1.5.4-1.8 1.1z" />
+            </svg>
             <h3>Select a message from the list</h3>
-            <p>Click on any incoming message lead on the left to read full SMS text, contact info, and response options.</p>
+            <p>Click on any incoming message lead on the left to read full SMS text, contact info, and response options.
+            </p>
           </div>
         </div>
 
@@ -543,7 +581,7 @@
 
       function loadAndRender() {
         currentMessages = window.getSynchroveMessages() || [];
-        
+
         // Calculate Stats
         statTotal.textContent = currentMessages.length;
         statSms.textContent = currentMessages.filter(m => m.phone && m.phone !== 'Not provided').length;
@@ -556,7 +594,7 @@
 
         const filtered = currentMessages.filter(msg => {
           const matchesSource = (sourceVal === 'all') || (msg.source === sourceVal);
-          const matchesQuery = !query || 
+          const matchesQuery = !query ||
             msg.name.toLowerCase().includes(query) ||
             msg.phone.toLowerCase().includes(query) ||
             msg.email.toLowerCase().includes(query) ||
@@ -692,7 +730,7 @@
 
       function escapeHtml(str) {
         if (!str) return '';
-        return str.replace(/[&<>"']/g, function(m) {
+        return str.replace(/[&<>"']/g, function (m) {
           return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
         });
       }
@@ -730,7 +768,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `synchrove_leads_${new Date().toISOString().slice(0,10)}.csv`;
+        a.download = `synchrove_leads_${new Date().toISOString().slice(0, 10)}.csv`;
         a.click();
         URL.revokeObjectURL(url);
       });
@@ -770,4 +808,5 @@
     });
   </script>
 </body>
+
 </html>
